@@ -64,3 +64,7 @@ Each is listed in `PROJECTS` with `pending: true`. It appears as a labelled plac
 - The Photo & Video Editing service now shows a muted 6.4 s loop instead of a still: `video/editing-reel-loop.mp4` (864x1080, 4:5, ~1 MB, no audio), poster `images/work/editing/editing-reel-poster.jpg`.
 - Source: the final hero shots ("A moment of Timeless Beauty") of Bride_A_Luxury_Editorial_V5_Final_Preview and Bride_B_Signature_Luxury_Editorial_V1, taken from their finished graded shot files (segments_v5/seg_20_198, segments_b1/seg_20_320), joined with soft white flashes so the loop is seamless.
 - It plays only while that service is open and the section is on screen; it pauses otherwise, and with reduced motion only the poster shows.
+
+## Update 2026-11-29 — Editing loop uses Bride B V2
+- Bride B part of the editing loop now comes from Bride_B_Signature_Luxury_Editorial_V2 (segments_b2/seg_21_320, warmer/brighter V2 grade) instead of V1. File renamed to `video/editing-reel-loop-v2.mp4` so browsers fetch the new version.
+- The loop is still silent (it autoplays muted), so V2's sound is not heard on the site.
