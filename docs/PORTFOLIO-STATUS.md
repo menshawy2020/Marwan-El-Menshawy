@@ -72,3 +72,8 @@ Each is listed in `PROJECTS` with `pending: true`. It appears as a labelled plac
 ## Update 2026-11-30 — Editing loop now has V2 sound
 - `video/editing-reel-loop-v3.mp4` adds 6.4 s of the Bride_B_Signature_Luxury_Editorial_V2 mix (V2 timeline ~61.1–67.5 s: veil reveal into the final shot). Music is original to the project; owner approved public use.
 - Starts muted (browsers block autoplay with sound); a sound button on the video turns it on/off.
+
+## Update 2026-11-30 — Featured film is now Bride B V2
+- "The Art of Beauty" now plays Bride_B_Signature_Luxury_Editorial_V2 (1:26, 9:16, original music and sound design) instead of the 25 s modern beauty reel.
+- Files: `video/the-art-of-beauty-v2.mp4` (1080x1920, ~29 MB), `video/the-art-of-beauty-v2-720.mp4` (720x1280, ~12 MB, screens 768 px and below), poster `images/work/the-art-of-beauty/the-art-of-beauty-v2-poster.jpg` (final look, 64.5 s).
+- The old reel files (listed above) were removed from the repo. Encoded on the laptop from the 300 MB master with `previews\web\encode_b2v2_web.bat`.
