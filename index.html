@@ -374,6 +374,12 @@ html[lang="ar"] .pull{ line-height:1.6; }
 .svc-stage{ position:sticky; top:calc(var(--nav-h) + 30px); aspect-ratio:4/5; }
 .svc-stage .layer{ position:absolute; inset:0; opacity:0; transform:scale(1.04); transition:opacity .8s var(--ease), transform 1.2s var(--ease); }
 .svc-stage .layer.on{ opacity:1; transform:none; }
+.svc-stage .layer:not(.on){ pointer-events:none; }
+.svc-snd{ position:absolute; z-index:4; bottom:14px; inset-inline-end:14px; width:42px; height:42px; background:rgba(9,9,9,.62); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--tx); }
+.svc-snd:hover{ background:var(--tx); color:var(--bg); }
+.svc-snd .ico{ width:18px; height:18px; }
+.svc-snd [data-show]{ display:none; }
+.svc-snd:not(.is-on) [data-show="off"],.svc-snd.is-on [data-show="on"]{ display:block; }
 .svc-stage .layer .media{ position:absolute; inset:0; }
 .svc-stage .layer .cap{ text-shadow:0 1px 12px rgba(0,0,0,.6); }
 .svc-stage .cap{ position:absolute; z-index:3; inset-inline:20px; top:20px; display:flex; justify-content:space-between; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--tx2); }
@@ -1233,8 +1239,9 @@ const SERVICES = [
     desc:  { en: "Documenting the people, processes, and stories behind experiences.", ar: "توثيق الأشخاص والعمليات والقصص التي تقف خلف كل تجربة." } },
   { id: "editing", icon: "sliders", tone: 2,
     // Muted loop of the best moments from two finished edits: the final hero shots of
-    // "Bride A — Luxury Editorial V5" and "Bride B — Signature Luxury Editorial V2" (6.4 s, 4:5, no audio)
-    video: { src: "video/editing-reel-loop-v2.mp4", poster: "images/work/editing/editing-reel-poster.jpg", focus: "50% 32%",
+    // "Bride A — Luxury Editorial V5" and "Bride B — Signature Luxury Editorial V2" (6.4 s, 4:5).
+    // Sound: the V2 mix under the veil reveal into the final shot (starts muted; visitors can turn it on)
+    video: { src: "video/editing-reel-loop-v3.mp4", poster: "images/work/editing/editing-reel-poster.jpg", focus: "50% 32%",
              alt: { en: "Edited bridal beauty close-ups from two luxury bridal films", ar: "لقطات قريبة معدّلة لجمال العروس من فيلمين فاخرين للعرائس" } },
     title: { en: "Photo & Video Editing", ar: "تعديل الصور والفيديو" },
     desc:  { en: "Professional photo and video editing: colour grading, retouching and polished final cuts, ready for the web and social media.", ar: "تعديل احترافي للصور والفيديو: تصحيح الألوان، والريتوش، ومونتاج نهائي متقن جاهز للويب ووسائل التواصل الاجتماعي." } }
@@ -1549,7 +1556,11 @@ function renderStrip() {
   $("#strip").innerHTML = items + items;
 }
 function svcVisual(s, i, sizes) {
-  if (s.video) return `<div class="media"><video class="svc-vid" muted loop playsinline preload="none" disablepictureinpicture poster="${esc(s.video.poster)}" data-src="${esc(s.video.src)}" aria-label="${esc(L(s.video.alt))}"${s.video.focus ? ` style="object-position:${esc(s.video.focus)}"` : ""}></video></div>`;
+  if (s.video) return `<div class="media"><video class="svc-vid" muted loop playsinline preload="none" disablepictureinpicture poster="${esc(s.video.poster)}" data-src="${esc(s.video.src)}" aria-label="${esc(L(s.video.alt))}"${s.video.focus ? ` style="object-position:${esc(s.video.focus)}"` : ""}></video>
+    <button type="button" class="icon-btn svc-snd${svcSoundOn ? " is-on" : ""}" aria-label="${esc(L(svcSoundOn ? FILM.ui.soundOff : FILM.ui.soundOn))}">
+      <svg class="ico" data-show="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+      <svg class="ico" data-show="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    </button></div>`;
   if (s.img) return `<div class="media">${media(s.img, null, s.img.alt, false, sizes)}</div>${PREVIEW && s.img.temporary ? `<span class="tags svc-tags"><span class="tag tag-tmp">${esc(t("tagTmp"))}</span></span>` : ""}`;
   return `<div class="svc-empty" role="img" aria-label="${esc(L(s.title))}"><span class="big" aria-hidden="true">${pad2(i + 1)}</span><span class="eic">${icon(s.icon)}</span>${PREVIEW ? `<span class="tags svc-tags"><span class="tag tag-tmp">${esc(t("svcPending"))}</span></span>` : ""}</div>`;
 }
@@ -1585,9 +1596,10 @@ function setService(i) {
 }
 /* Service video (Photo & Video Editing): plays only while its service is open, the section is on screen and the
    copy is displayed (desktop stage or mobile panel). Not before: nothing downloads until then. No autoplay with reduced motion. */
-let svcInView = false;
+let svcInView = false, svcSoundOn = false;
 function svcVideos() {
   $$("#services video.svc-vid").forEach(v => {
+    v.muted = !svcSoundOn;
     const box = v.closest(".layer, .svc-item");
     const show = svcInView && !reduced && !document.hidden && box && box.classList.contains("on") && v.offsetParent !== null;
     if (show) { if (!v.getAttribute("src")) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
@@ -2027,6 +2039,13 @@ $$(".lang button").forEach(b => b.addEventListener("click", () => { if (!inst.hi
 
 if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { svcInView = e.isIntersecting; svcVideos(); }, { threshold: .2 }).observe($("#services"));
 document.addEventListener("visibilitychange", svcVideos);
+document.addEventListener("click", e => {                      // sound toggle on the service video (starts muted)
+  const b = e.target.closest(".svc-snd"); if (!b) return;
+  e.stopPropagation();
+  svcSoundOn = !svcSoundOn;
+  $$("#services .svc-snd").forEach(x => { x.classList.toggle("is-on", svcSoundOn); x.setAttribute("aria-label", L(svcSoundOn ? FILM.ui.soundOff : FILM.ui.soundOn)); });
+  svcVideos();
+});
 addEventListener("resize", () => { clearTimeout(svcVideos.t); svcVideos.t = setTimeout(svcVideos, 200); });
 
 /* ---------- featured film: play in view, pause off-screen, sound toggle, viewer ---------- */

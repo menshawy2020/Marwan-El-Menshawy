@@ -68,3 +68,7 @@ Each is listed in `PROJECTS` with `pending: true`. It appears as a labelled plac
 ## Update 2026-11-29 — Editing loop uses Bride B V2
 - Bride B part of the editing loop now comes from Bride_B_Signature_Luxury_Editorial_V2 (segments_b2/seg_21_320, warmer/brighter V2 grade) instead of V1. File renamed to `video/editing-reel-loop-v2.mp4` so browsers fetch the new version.
 - The loop is still silent (it autoplays muted), so V2's sound is not heard on the site.
+
+## Update 2026-11-30 — Editing loop now has V2 sound
+- `video/editing-reel-loop-v3.mp4` adds 6.4 s of the Bride_B_Signature_Luxury_Editorial_V2 mix (V2 timeline ~61.1–67.5 s: veil reveal into the final shot). Music is original to the project; owner approved public use.
+- Starts muted (browsers block autoplay with sound); a sound button on the video turns it on/off.
