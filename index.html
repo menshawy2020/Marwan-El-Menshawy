@@ -703,6 +703,20 @@ html[lang="ar"] .fld label{ letter-spacing:0; font-size:14px; }
 .btn.busy .spin{ display:inline-block; } .btn.busy .ico{ display:none; }
 .status{ grid-column:1/-1; margin-top:18px; padding:16px 18px; border:1px solid var(--line2); font-size:15px; display:none; gap:12px; align-items:flex-start; }
 .status.show{ display:flex; animation:pop .6s var(--ease); }
+/* ---------- booking: packages + request form ---------- */
+.rates{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:clamp(44px, 6vw, 80px); }
+.rate{ background:var(--bg); padding:26px 24px 24px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.rate .rk{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--tx3); }
+html[lang="ar"] .rate .rk{ letter-spacing:0; font-size:13px; }
+.rate h3{ margin:0; font-size:1.25rem; font-weight:500; letter-spacing:var(--track); }
+.rate .rp{ font-size:clamp(1.35rem, 2.2vw, 1.7rem); font-weight:600; color:var(--acc); letter-spacing:var(--track); font-variant-numeric:tabular-nums; }
+.rate .rp small{ font-size:.55em; font-weight:400; color:var(--tx2); margin-inline-start:.3em; }
+.rate p{ margin:0; color:var(--tx2); font-size:15px; flex:1; }
+.rate .link-u{ align-self:flex-start; margin-top:6px; }
+.book{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(30px, 5vw, 90px); align-items:start; }
+.book-note{ color:var(--tx2); font-size:15px; border-top:1px solid var(--line); padding-top:18px; margin-top:24px; max-width:44ch; }
+@media (max-width:860px){ .book{ grid-template-columns:1fr; } }
+
 .status.ok{ border-color:var(--acc); color:var(--tx); }
 .status.ok .ico{ color:var(--acc); }
 .status.bad{ border-color:#ff8a7a; }
@@ -1059,11 +1073,46 @@ html.standalone .scroll-ind{ display:none; }
   </div>
 </section>
 
+<!-- ================= BOOKING ================= -->
+<section class="sec" id="book" aria-labelledby="bkTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv"><span class="n">08</span><span data-i18n="bkEyebrow">Packages &amp; Booking</span></span>
+        <h2 class="h-sec rv" id="bkTitle" data-i18n="bkTitle">Book a Shoot.</h2>
+      </div>
+      <p class="lead rv" data-i18n="bkLead"></p>
+    </div>
+    <div class="rates" id="rates"></div>
+    <div class="book">
+      <div>
+        <h3 class="h-sec rv" style="font-size:clamp(1.6rem,3vw,2.4rem)" data-i18n="bkFormTitle">Request a date</h3>
+        <p class="lead rv" data-i18n="bkFormLead" style="margin-top:16px"></p>
+        <p class="book-note rv" data-i18n="bkNote"></p>
+      </div>
+      <form class="cform rv" id="bform" novalidate style="scroll-margin-top:calc(var(--nav-h) + 20px)">
+        <div class="fld full"><label for="b-package"><span data-i18n="bkPackage">Package</span> *</label><select id="b-package" name="package" required aria-describedby="e-b-package"></select><span class="err" id="e-b-package" aria-live="polite"></span></div>
+        <div class="fld"><label for="b-date"><span data-i18n="bkDate">Preferred date</span> <span class="opt" data-i18n="optional">(optional)</span></label><input id="b-date" name="date" type="date" dir="ltr"><span class="err"></span></div>
+        <div class="fld"><label for="b-name"><span data-i18n="fName">Name</span> *</label><input id="b-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="e-b-name"><span class="err" id="e-b-name" aria-live="polite"></span></div>
+        <div class="fld"><label for="b-email"><span data-i18n="fEmail">Email</span> *</label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="e-b-email" dir="ltr"><span class="err" id="e-b-email" aria-live="polite"></span></div>
+        <div class="fld"><label for="b-phone"><span data-i18n="bkPhone">Phone / WhatsApp</span> <span class="opt" data-i18n="optional">(optional)</span></label><input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="e-b-phone" dir="ltr"><span class="err" id="e-b-phone" aria-live="polite"></span></div>
+        <div class="fld full"><label for="b-details"><span data-i18n="bkDetails">About the shoot</span> <span class="opt" data-i18n="optional">(optional)</span></label><textarea id="b-details" name="details" maxlength="3000" data-i18n-ph="bkDetailsPh"></textarea><span class="err"></span></div>
+        <div class="hp" aria-hidden="true"><label for="b-web">Website</label><input id="b-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="form-foot">
+          <small data-i18n="fNote"></small>
+          <button type="submit" class="btn btn-acc" id="bSubmit"><span data-i18n="bkSend">Send Request</span><span class="spin" aria-hidden="true"></span><svg class="ico flip" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="status" id="bStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section class="sec" id="contact" aria-labelledby="cTitle">
   <div class="wrap contact">
     <div>
-      <span class="eyebrow rv"><span class="n">08</span><span data-i18n="cEyebrow">Contact</span></span>
+      <span class="eyebrow rv"><span class="n">09</span><span data-i18n="cEyebrow">Contact</span></span>
       <h2 class="h-sec rv" id="cTitle" data-i18n="cTitle">Have a Story Worth Capturing?</h2>
       <p class="lead rv" data-i18n="cLead" style="margin-top:24px"></p>
       <ul class="channels rv" id="channels"></ul>
@@ -1191,6 +1240,12 @@ const CONFIG = {
   // Contact form backend: a Formspree / Getform / Basin endpoint, or your own API.
   // Receives a JSON POST. Leave empty and the form will honestly say it is not connected.
   formEndpoint: "https://formspree.io/f/xwlowwdw",   // Formspree form (messages go to marwan.menshawy2026@gmail.com)
+  // Booking requests go to Studio OS (insert-only: the site can add a request but can never read any data back).
+  // The key below is Supabase's public "anon" key; database rules keep everything else private.
+  booking: {
+    url: "https://txgxqtjlathrapukxdrs.supabase.co/rest/v1/rpc/studio_submit_booking",
+    key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4Z3hxdGpsYXRocmFwdWt4ZHJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NjI2NTUsImV4cCI6MjExMzQzODY1NX0.TbJtdf-lTtAB-cfVeLTzclN9eR3tCFC4EIYAKG1EGac"
+  },
   hidePressWhenEmpty: false,       // true = hide the Media & Press section until you add items
   hideTestimonialsWhenEmpty: false // true = hide testimonials while only placeholders exist
 };
@@ -1245,6 +1300,18 @@ const SERVICES = [
              alt: { en: "Edited bridal beauty close-ups from two luxury bridal films", ar: "لقطات قريبة معدّلة لجمال العروس من فيلمين فاخرين للعرائس" } },
     title: { en: "Photo & Video Editing", ar: "تعديل الصور والفيديو" },
     desc:  { en: "Professional photo and video editing: colour grading, retouching and polished final cuts, ready for the web and social media.", ar: "تعديل احترافي للصور والفيديو: تصحيح الألوان، والريتوش، ومونتاج نهائي متقن جاهز للويب ووسائل التواصل الاجتماعي." } }
+];
+
+/* Packages and price ranges (EGP) shown in "Packages & Booking". Agreed with Marwan on 2026-12-30.
+   Public ranges only: real quotes and payments stay private in Studio OS. id must match Studio OS (studio_submit_booking). */
+const RATES = [
+  { id: "event_half",   from: 8000,  to: 15000, kind: { en: "Event", ar: "مناسبات" }, title: { en: "Event photography, half day", ar: "تصوير مناسبة، نصف يوم" }, desc: { en: "Half-day coverage of your event with edited photos.", ar: "تغطية نصف يوم لمناسبتك مع صور معدّلة." } },
+  { id: "event_full",   from: 15000, to: 25000, kind: { en: "Event", ar: "مناسبات" }, title: { en: "Event photography, full day", ar: "تصوير مناسبة، يوم كامل" }, desc: { en: "Full-day coverage of your event with edited photos.", ar: "تغطية يوم كامل لمناسبتك مع صور معدّلة." } },
+  { id: "event_video",  from: 20000, to: 45000, kind: { en: "Event", ar: "مناسبات" }, title: { en: "Event photo + video", ar: "مناسبة صور + فيديو" }, desc: { en: "Photos and a video edit. Price depends on crew and edit length.", ar: "صور وفيديو مونتاج. السعر حسب فريق العمل وطول الفيديو." } },
+  { id: "corp_session", from: 6000,  to: 12000, kind: { en: "Corporate", ar: "شركات" }, title: { en: "Corporate photos, per session", ar: "تصوير شركات، جلسة" }, desc: { en: "Headshots, team photos or a short workplace session.", ar: "صور شخصية للفريق أو جلسة قصيرة في مكان العمل." } },
+  { id: "corp_full",    from: 15000, to: 25000, kind: { en: "Corporate", ar: "شركات" }, title: { en: "Corporate photos, full day", ar: "تصوير شركات، يوم كامل" }, desc: { en: "Conferences, launches and full-day corporate coverage.", ar: "مؤتمرات وإطلاقات وتغطية يوم كامل للشركات." } },
+  { id: "brand",        from: 10000, to: 30000, kind: { en: "Brand", ar: "براند" }, title: { en: "Brand or product shoot", ar: "تصوير براند أو منتجات" }, desc: { en: "Photos that show your brand and products at their best.", ar: "صور تُظهر علامتك ومنتجاتك في أفضل صورة." } },
+  { id: "editing",      from: 500,   to: 1500,  unit: "hour", kind: { en: "Editing", ar: "تعديل" }, title: { en: "Photo or video editing", ar: "تعديل صور أو فيديو" }, desc: { en: "Retouching, colour grading and edits. Per hour, or a project price.", ar: "ريتوش وتصحيح ألوان ومونتاج. بالساعة أو بسعر للمشروع." } }
 ];
 
 const CATEGORIES = [
@@ -1357,7 +1424,7 @@ const POSTS = [
 const T = {
   en: {
     skip: "Skip to content", brand: "MARWAN EL‑MENSHAWY", navAria: "Primary", menu: "Menu",
-    nav: { home: "Home", about: "About", services: "Services", portfolio: "Portfolio", insights: "Insights", contact: "Contact" },
+    nav: { home: "Home", about: "About", services: "Services", portfolio: "Portfolio", insights: "Insights", book: "Book", contact: "Contact" },
     tagline: "Capturing Moments. Creating Stories.",
     docTitle: "Marwan El-Menshawy — Media Coverage | Photography | Visual Storytelling",
     heroLabel: "Photography / Media Coverage / Visual Storytelling",
@@ -1399,6 +1466,18 @@ const T = {
     notSet: "To be added",
     fName: "Name", fEmail: "Email", fPhone: "Phone", fCompany: "Company", fService: "Service required", fDetails: "Project details",
     optional: "(optional)", fDetailsPh: "Tell me about the event, date, location and what you'd like to capture…",
+    bkEyebrow: "Packages & Booking", bkTitle: "Book a Shoot.",
+    bkLead: "Starting price ranges in Egyptian pounds. The final price depends on hours, location and what you need delivered.",
+    bkFrom: "EGP", bkPerHour: "per hour", bkBook: "Request this", bkFormTitle: "Request a date",
+    bkFormLead: "Pick a package and tell me about your shoot. I'll reply with availability and an exact quote.",
+    bkNote: "Sending a request doesn't commit you to anything. A booking is confirmed once we agree on the quote.",
+    bkPackage: "Package", bkDate: "Preferred date", bkPhone: "Phone / WhatsApp", bkDetails: "About the shoot",
+    bkDetailsPh: "Type of event or shoot, place, time, number of people, what you need delivered…",
+    bkChoose: "Select a package", bkOther: "Something else", bkSend: "Send Request",
+    ePackage: "Please choose a package.",
+    bkOk: "Thank you, your request has been sent. I'll get back to you with availability and a quote soon.",
+    bkBad: "Something went wrong sending your request. Please try again, or message me on WhatsApp.",
+    bkSlow: "Too many requests right now. Please try again later, or message me on WhatsApp.",
     fChoose: "Select a service", fOther: "Something else",
     fNote: "Your details are used only to reply to your inquiry.", fSend: "Send Inquiry",
     eName: "Please enter your name.", eEmail: "Please enter a valid email address.", ePhone: "Please enter a valid phone number.",
@@ -1421,7 +1500,7 @@ const T = {
   },
   ar: {
     skip: "انتقل إلى المحتوى", brand: "مروان المنشاوي", navAria: "التنقل الرئيسي", menu: "القائمة",
-    nav: { home: "الرئيسية", about: "نبذة", services: "الخدمات", portfolio: "الأعمال", insights: "مقالات", contact: "تواصل" },
+    nav: { home: "الرئيسية", about: "نبذة", services: "الخدمات", portfolio: "الأعمال", insights: "مقالات", book: "احجز", contact: "تواصل" },
     tagline: "ألتقط اللحظات. أصنع القصص.",
     docTitle: "مروان المنشاوي — تغطية إعلامية | تصوير | سرد بصري",
     heroLabel: "تصوير / تغطية إعلامية / سرد بصري",
@@ -1463,6 +1542,18 @@ const T = {
     notSet: "سيُضاف قريبًا",
     fName: "الاسم", fEmail: "البريد الإلكتروني", fPhone: "رقم الهاتف", fCompany: "الشركة", fService: "الخدمة المطلوبة", fDetails: "تفاصيل المشروع",
     optional: "(اختياري)", fDetailsPh: "أخبرني عن الفعالية، والتاريخ، والمكان، وما الذي تودّ توثيقه…",
+    bkEyebrow: "الباقات والحجز", bkTitle: "احجز جلسة تصوير.",
+    bkLead: "نطاقات أسعار مبدئية بالجنيه المصري. السعر النهائي يعتمد على عدد الساعات والمكان والمطلوب تسليمه.",
+    bkFrom: "جنيه", bkPerHour: "بالساعة", bkBook: "اطلب هذه الباقة", bkFormTitle: "اطلب موعدًا",
+    bkFormLead: "اختر الباقة واحكِ لي عن التصوير، وسأرد عليك بالمواعيد المتاحة وسعر دقيق.",
+    bkNote: "إرسال الطلب لا يُلزمك بشيء. يتأكد الحجز بعد اتفاقنا على السعر.",
+    bkPackage: "الباقة", bkDate: "التاريخ المفضل", bkPhone: "الهاتف / واتساب", bkDetails: "عن التصوير",
+    bkDetailsPh: "نوع المناسبة أو التصوير، المكان، الوقت، عدد الأشخاص، المطلوب تسليمه…",
+    bkChoose: "اختر باقة", bkOther: "شيء آخر", bkSend: "أرسل الطلب",
+    ePackage: "من فضلك اختر باقة.",
+    bkOk: "شكرًا لك، تم إرسال طلبك. سأتواصل معك قريبًا بالمواعيد المتاحة والسعر.",
+    bkBad: "حدث خطأ أثناء إرسال طلبك. حاول مرة أخرى، أو راسلني على واتساب.",
+    bkSlow: "عدد كبير من الطلبات الآن. حاول لاحقًا، أو راسلني على واتساب.",
     fChoose: "اختر خدمة", fOther: "شيء آخر",
     fNote: "تُستخدم بياناتك للرد على استفسارك فقط.", fSend: "أرسل الاستفسار",
     eName: "من فضلك اكتب اسمك.", eEmail: "من فضلك اكتب بريدًا إلكترونيًا صحيحًا.", ePhone: "من فضلك اكتب رقم هاتف صحيحًا.",
@@ -1537,7 +1628,7 @@ function media(o = {}, label, alt, eager, sizes) {
     <span class="ph-label"><b>●</b>${esc(t("phWord"))}${lbl ? " · " + esc(lbl) : ""}</span></div>`;
 }
 
-const NAV_ALL = ["home", "about", "services", "portfolio", "insights", "contact"];
+const NAV_ALL = ["home", "about", "services", "portfolio", "insights", "book", "contact"];
 const navKeys = () => NAV_ALL.filter(k => k !== "insights" || POSTS.some(p => p.status === "published") || PREVIEW);
 const catName = id => L(CATEGORIES.find(c => c.id === id) || {});
 
@@ -1752,7 +1843,7 @@ function applyLang(first) {
   $$("[data-split]").forEach(el => splitWords(el, t(el.dataset.split)));
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   renderNav(); renderSlots(); renderStrip(); renderServices(); renderFilm(); renderFilters(); renderGallery(false);
-  renderFacts(); renderExperience(); renderTestimonials(); renderPress(); renderPosts(); renderContact();
+  renderFacts(); renderExperience(); renderTestimonials(); renderPress(); renderPosts(); renderContact(); renderBooking();
   $$(".err").forEach(e => (e.textContent = ""));
   $$("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
   observe(!first);
@@ -1780,7 +1871,7 @@ if (io) {
   const so = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { const id = e.target.id; const map = { experience: "portfolio", testimonials: "portfolio", press: "insights" }; setActive(map[id] || id); }
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["home", "about", "services", "portfolio", "experience", "testimonials", "press", "insights", "contact"].forEach(id => so.observe(document.getElementById(id)));
+  ["home", "about", "services", "portfolio", "experience", "testimonials", "press", "insights", "book", "contact"].forEach(id => so.observe(document.getElementById(id)));
 }
 function toggleMenu(open) {
   document.body.classList.toggle("menu-open", open);
@@ -1998,6 +2089,81 @@ form.addEventListener("submit", async e => {
     form.reset(); status("ok", "sOk");
   } catch (err) { status("bad", "sBad"); }
   finally { btn.disabled = false; btn.classList.remove("busy"); }
+});
+
+/* ---------- packages & booking ---------- */
+const fmtEGP = n => new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en-US").format(n);
+function renderBooking() {
+  $("#rates").innerHTML = RATES.map(r => `
+    <div class="rate rv">
+      <span class="rk">${esc(L(r.kind))}</span>
+      <h3>${esc(L(r.title))}</h3>
+      <div class="rp">${fmtEGP(r.from)}–${fmtEGP(r.to)}<small>${esc(t("bkFrom"))}${r.unit === "hour" ? " · " + esc(t("bkPerHour")) : ""}</small></div>
+      <p>${esc(L(r.desc))}</p>
+      <a href="#book-form" class="link-u" data-pkg="${r.id}">${esc(t("bkBook"))} ${icon("arrow", "flip")}</a>
+    </div>`).join("");
+  const sel = $("#b-package"), keep = sel.value;
+  sel.innerHTML = `<option value="">${esc(t("bkChoose"))}</option>` + RATES.map(r => `<option value="${r.id}">${esc(L(r.title))} · ${fmtEGP(r.from)}–${fmtEGP(r.to)} ${esc(t("bkFrom"))}${r.unit === "hour" ? " " + esc(t("bkPerHour")) : ""}</option>`).join("") + `<option value="other">${esc(t("bkOther"))}</option>`;
+  sel.value = keep;
+  const d = $("#b-date"); if (d) d.min = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-pkg]"); if (!a) return;
+  e.preventDefault();
+  const sel = $("#b-package"); sel.value = a.dataset.pkg; sel.removeAttribute("aria-invalid"); $("#e-b-package").textContent = "";
+  $("#bform").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  setTimeout(() => $("#b-name").focus({ preventScroll: true }), reduced ? 0 : 600);
+});
+const bform = $("#bform"), bStarted = Date.now();
+const bRules = {
+  package: v => !!v || "ePackage",
+  name: v => v.trim().length >= 2 || "eName",
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "eEmail",
+  phone: v => !v.trim() || /^[+\d][\d\s().-]{6,}$/.test(v.trim()) || "ePhone"
+};
+function bValidate(el) {
+  const r = bRules[el.name]; if (!r) return true;
+  const res = r(el.value), err = $("#e-b-" + el.name), ok = res === true;
+  el.setAttribute("aria-invalid", !ok);
+  if (err) err.textContent = ok ? "" : t(res);
+  return ok;
+}
+Object.keys(bRules).forEach(n => {
+  const el = bform.elements[n];
+  el.addEventListener("blur", () => { if (el.value) bValidate(el); });
+  el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => { if (el.getAttribute("aria-invalid") === "true") bValidate(el); });
+});
+function bStatus(type, key) {
+  const s = $("#bStatus");
+  s.className = "status show " + type;
+  s.innerHTML = icon(type === "ok" ? "check" : "alert") + `<span>${esc(t(key))}</span>`;
+}
+bform.addEventListener("submit", async e => {
+  e.preventDefault();
+  const bad = Object.keys(bRules).map(n => bform.elements[n]).filter(el => !bValidate(el));
+  if (bad.length) { bad[0].focus(); return; }
+  if (bform.elements.website.value || Date.now() - bStarted < 3000) { bStatus("bad", "sSpam"); return; }
+  const btn = $("#bSubmit"); btn.disabled = true; btn.classList.add("busy");
+  const data = Object.fromEntries(new FormData(bform)); delete data.website;
+  data.language = lang;
+  const label = bform.elements.package.selectedOptions[0]?.textContent || data.package;
+  let saved = false, slow = false, mailed = false;
+  try {
+    const res = await fetch(CONFIG.booking.url, { method: "POST", headers: { "Content-Type": "application/json", apikey: CONFIG.booking.key, Authorization: "Bearer " + CONFIG.booking.key }, body: JSON.stringify({ p: data }) });
+    saved = res.ok;
+    if (!res.ok) { const j = await res.json().catch(() => ({})); slow = j && j.code === "54000"; }
+  } catch (err) { saved = false; }
+  // Email copy to Marwan through the site's existing form service
+  if (CONFIG.formEndpoint && !slow) {
+    try {
+      const r2 = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...data, serviceLabel: label, service: "booking", _subject: `New booking request: ${label} — ${data.name}` }) });
+      mailed = r2.ok;
+    } catch (err) { mailed = false; }
+  }
+  btn.disabled = false; btn.classList.remove("busy");
+  if (saved || mailed) { bform.reset(); bStatus("ok", "bkOk"); }
+  else bStatus("bad", slow ? "bkSlow" : "bkBad");
 });
 
 /* ---------- app: offline support + install prompt ---------- */

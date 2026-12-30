@@ -35,6 +35,13 @@ All text, services, testimonials, blog posts and contact details are in clearly 
 - `FILM` in `index.html` holds the title, subtitle, description and credits of the featured film at the top of Portfolio.
 - The video loads only when it scrolls into view (720p file on screens 768 px and below, 1080p above), plays muted, and pauses off-screen. With reduced motion it shows the poster and a play button.
 
+## Packages & Booking
+- `RATES` in `index.html` holds the packages and their public EGP price ranges (agreed Dec 30, 2026).
+- The booking form sends each request to Studio OS (Marwan's private client system) as a new lead, through the
+  Supabase function `studio_submit_booking`. It can only add a request; it can't read anything back. Real quotes,
+  payments and income live only in Studio OS behind Marwan's login.
+- A copy of each request is also emailed through the existing Formspree form.
+
 ## SEO
 - Keyword research (English and Arabic): `docs/seo/KEYWORD-RESEARCH.md`, with a spreadsheet copy in `docs/seo/keyword-research.csv`.
 - `sitemap.xml` lists the site's pages. Add each new page there; it is submitted in Google Search Console.
