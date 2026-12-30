@@ -1,6 +1,6 @@
 /* Service worker — makes the site installable and usable offline.
    When you change files, bump VERSION so phones pick up the update. */
-const VERSION = "v14";
+const VERSION = "v15";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const CORE = [
@@ -20,7 +20,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== RUNTIME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => (k.startsWith("shell-") || k.startsWith("runtime-")) && k !== SHELL && k !== RUNTIME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -28,6 +28,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return; // never cache form submissions
+  if (new URL(req.url).pathname.includes("/studio-os/")) return; // Studio OS has its own service worker
   if (/\.(mp4|webm)$/i.test(new URL(req.url).pathname)) return; // video: stream from network (range requests)
   const url = new URL(req.url);
 

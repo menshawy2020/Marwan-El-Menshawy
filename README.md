@@ -42,6 +42,12 @@ All text, services, testimonials, blog posts and contact details are in clearly 
   payments and income live only in Studio OS behind Marwan's login.
 - A copy of each request is also emailed through the existing Formspree form.
 
+## Studio OS (private client system)
+- Lives in `studio-os/`, served at https://menshawy2020.github.io/Marwan-El-Menshawy/studio-os/ (sign-in required).
+- Client project pages: `studio-os/portal.html?t=TOKEN` (each link is private to one client).
+- Its code is public here, but all client and money data stays in the Supabase database behind Marwan's login.
+- `studio-os/sw.js` is its own service worker; the portfolio's `sw.js` ignores `/studio-os/` so the two never clash.
+
 ## SEO
 - Keyword research (English and Arabic): `docs/seo/KEYWORD-RESEARCH.md`, with a spreadsheet copy in `docs/seo/keyword-research.csv`.
 - `sitemap.xml` lists the site's pages. Add each new page there; it is submitted in Google Search Console.
