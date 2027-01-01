@@ -717,6 +717,32 @@ html[lang="ar"] .rate .rk{ letter-spacing:0; font-size:13px; }
 .book-note{ color:var(--tx2); font-size:15px; border-top:1px solid var(--line); padding-top:18px; margin-top:24px; max-width:44ch; }
 @media (max-width:860px){ .book{ grid-template-columns:1fr; } }
 
+/* ---------- directing: commercial & cinematic ---------- */
+.dir-grid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(30px, 5vw, 90px); align-items:start; }
+.dir-vis{ position:relative; aspect-ratio:4/5; }
+.dir-vis .media{ position:absolute; inset:0; }
+.dir-vis .bars::before,.dir-vis .bars::after{ content:""; position:absolute; z-index:2; inset-inline:0; height:9%; background:rgba(9,9,9,.92); }
+.dir-vis .bars::before{ top:0; } .dir-vis .bars::after{ bottom:0; }
+.dir-vis .dir-hud{ position:absolute; z-index:3; inset-inline:16px; bottom:2.2%; display:flex; justify-content:space-between; font-size:11px; letter-spacing:.16em; color:rgba(245,245,245,.7); font-family:var(--f-en); direction:ltr; }
+.dir-vis .dir-hud b{ color:var(--acc); font-weight:500; }
+.dir-caps{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.dir-caps li{ display:grid; grid-template-columns:auto 1fr; gap:6px 22px; padding:22px 0; border-bottom:1px solid var(--line); }
+.dir-caps small{ grid-row:span 2; color:var(--acc); font-size:13px; font-variant-numeric:tabular-nums; padding-top:.35em; }
+.dir-caps h3{ margin:0; font-size:1.2rem; font-weight:500; letter-spacing:var(--track); }
+.dir-caps p{ margin:0; color:var(--tx2); font-size:15px; }
+.dir-fmt{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:28px 0 0; padding:0; }
+.dir-fmt li{ border:1px solid var(--line2); border-radius:999px; padding:.5em 1em; font-size:13px; color:var(--tx2); }
+.dir-work{ margin-top:34px; }
+.dir-work > span{ display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--tx3); margin-bottom:10px; }
+html[lang="ar"] .dir-work > span{ letter-spacing:0; font-size:13px; }
+.dir-work a{ display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:16px 0; border-bottom:1px solid var(--line); transition:color .3s; }
+.dir-work a:hover{ color:var(--acc); }
+.dir-work a b{ font-weight:500; }
+.dir-work a small{ grid-column:1; color:var(--tx2); font-size:14px; }
+.dir-work a .ico{ grid-row:1 / span 2; grid-column:2; align-self:center; }
+.dir-ctas{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
+@media (max-width:860px){ .dir-grid{ grid-template-columns:1fr; } .dir-vis{ aspect-ratio:4/5; max-width:520px; } }
+
 .status.ok{ border-color:var(--acc); color:var(--tx); }
 .status.ok .ico{ color:var(--acc); }
 .status.bad{ border-color:#ff8a7a; }
@@ -1012,13 +1038,43 @@ html.standalone .scroll-ind{ display:none; }
   </div>
 </section>
 
+<!-- ================= DIRECTING: COMMERCIAL & CINEMATIC ================= -->
+<!-- Text comes from DIRECTING in the script (EN/AR). Only work that is public on this site is listed. -->
+<section class="sec" id="directing" aria-labelledby="dirTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv"><span class="n">04</span><span data-i18n="dirEyebrow">Commercial &amp; Cinematic</span></span>
+        <h2 class="h-sec rv" id="dirTitle" data-i18n="dirTitle">Directing Commercials With a Cinematic Eye.</h2>
+      </div>
+      <p class="lead rv" data-i18n="dirLead"></p>
+    </div>
+    <div class="dir-grid">
+      <figure class="dir-vis rv-img rv" style="margin:0">
+        <div class="media" data-slot="dirVisual"></div>
+        <div class="bars" aria-hidden="true"></div>
+        <div class="dir-hud" aria-hidden="true"><span><b>●</b> REC</span><span data-i18n="dirHud">DIRECTOR'S CUT</span></div>
+      </figure>
+      <div>
+        <ul class="dir-caps" id="dirCaps"></ul>
+        <ul class="dir-fmt rv" id="dirFmt" data-i18n-aria="dirFmtAria" aria-label="Formats"></ul>
+        <div class="dir-work rv"><span data-i18n="dirWorkL">Selected commercial &amp; film work</span><div id="dirWork"></div></div>
+        <div class="dir-ctas rv">
+          <a href="#book" class="btn btn-acc"><span data-i18n="dirCta">Plan Your Commercial</span><svg class="ico flip" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="#featured-film" class="btn"><span data-i18n="dirCta2">Watch the Film</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= EXPERIENCE ================= -->
 <section class="sec exp" id="experience" aria-labelledby="expTitle">
   <div class="wrap">
     <div class="exp-top">
       <p class="exp-num rv" aria-hidden="true"><span>15</span><small data-i18n="yrsLong">YEARS</small></p>
       <div>
-        <span class="eyebrow rv"><span class="n">04</span><span data-i18n="expEyebrow">Experience</span></span>
+        <span class="eyebrow rv"><span class="n">05</span><span data-i18n="expEyebrow">Experience</span></span>
         <h2 class="h-sec rv" id="expTitle" data-i18n="expTitle">15 Years of Seeing Things Differently.</h2>
         <p class="lead rv" data-i18n="expLead" style="margin-top:24px"></p>
         <div class="exp-hl rv"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="expHl">15 Years of Photography Experience</span></div>
@@ -1037,7 +1093,7 @@ html.standalone .scroll-ind{ display:none; }
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow rv"><span class="n">05</span><span data-i18n="tEyebrow">Testimonials</span></span>
+        <span class="eyebrow rv"><span class="n">06</span><span data-i18n="tEyebrow">Testimonials</span></span>
         <h2 class="h-sec rv" id="tTitle" data-i18n="tTitle">Words From People I've Worked With.</h2>
       </div>
     </div>
@@ -1050,7 +1106,7 @@ html.standalone .scroll-ind{ display:none; }
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow rv"><span class="n">06</span><span data-i18n="prEyebrow">Media &amp; Press</span></span>
+        <span class="eyebrow rv"><span class="n">07</span><span data-i18n="prEyebrow">Media &amp; Press</span></span>
         <h2 class="h-sec rv" id="prTitle" data-i18n="prTitle">Stories Beyond the Frame.</h2>
       </div>
       <p class="lead rv" data-i18n="prLead"></p>
@@ -1064,7 +1120,7 @@ html.standalone .scroll-ind{ display:none; }
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow rv"><span class="n">07</span><span data-i18n="bEyebrow">Insights</span></span>
+        <span class="eyebrow rv"><span class="n">08</span><span data-i18n="bEyebrow">Insights</span></span>
         <h2 class="h-sec rv" id="bTitle" data-i18n="bTitle">Notes From Behind the Lens.</h2>
       </div>
       <p class="lead rv" data-i18n="bLead"></p>
@@ -1078,7 +1134,7 @@ html.standalone .scroll-ind{ display:none; }
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow rv"><span class="n">08</span><span data-i18n="bkEyebrow">Packages &amp; Booking</span></span>
+        <span class="eyebrow rv"><span class="n">09</span><span data-i18n="bkEyebrow">Packages &amp; Booking</span></span>
         <h2 class="h-sec rv" id="bkTitle" data-i18n="bkTitle">Book a Shoot.</h2>
       </div>
       <p class="lead rv" data-i18n="bkLead"></p>
@@ -1112,7 +1168,7 @@ html.standalone .scroll-ind{ display:none; }
 <section class="sec" id="contact" aria-labelledby="cTitle">
   <div class="wrap contact">
     <div>
-      <span class="eyebrow rv"><span class="n">09</span><span data-i18n="cEyebrow">Contact</span></span>
+      <span class="eyebrow rv"><span class="n">10</span><span data-i18n="cEyebrow">Contact</span></span>
       <h2 class="h-sec rv" id="cTitle" data-i18n="cTitle">Have a Story Worth Capturing?</h2>
       <p class="lead rv" data-i18n="cLead" style="margin-top:24px"></p>
       <ul class="channels rv" id="channels"></ul>
@@ -1260,6 +1316,7 @@ const IMAGES = {
   // Authentic portraits supplied by Marwan (Drive folder 07-Portrait); GPS removed
   heroPortrait: {"set": "images/work/portrait/marwan-portrait-suit", "widths": [800, 1600, 2400], "w": 3000, "h": 4000, "focus": "50% 30%", "sizes": "(max-width:860px) 30vw, 20vw", "alt": {"en": "Portrait of Marwan El-Menshawy", "ar": "صورة شخصية لمروان المنشاوي"}},
   aboutPortrait: {"set": "images/work/portrait/marwan-portrait-outdoor", "widths": [800, 1600, 2400], "w": 2666, "h": 3904, "focus": "50% 34%", "sizes": "(max-width:860px) 90vw, 40vw", "alt": {"en": "Marwan El-Menshawy outdoors on a sunny day", "ar": "مروان المنشاوي في الهواء الطلق في يوم مشمس"}},
+  dirVisual: {"set": "images/work/charles-american-food/dsc-0032-retouch", "widths": [800, 1600, 2400], "w": 4000, "h": 6000, "focus": "50% 50%", "sizes": "(max-width:860px) 90vw, 40vw", "alt": {"en": "Charles American Food: a pizza baking under the oven light", "ar": "Charles American Food: بيتزا تُخبز تحت ضوء الفرن"}},
   aboutDetail: {"set": "images/work/portrait/marwan-portrait-mirror", "widths": [800, 1600, 2400], "w": 3000, "h": 4000, "focus": "45% 38%", "sizes": "(max-width:860px) 40vw, 18vw", "alt": {"en": "Marwan El-Menshawy photographing himself in a mirror with his phone", "ar": "مروان المنشاوي يلتقط صورة لنفسه في المرآة بهاتفه"}}
 };
 
@@ -1370,6 +1427,34 @@ const FILM = {
   }
 };
 
+/* Directing — commercial & cinematic work (section #directing). Wording from Marwan's own description of his expertise.
+   work[]: only projects that are public on this site (no unreleased client work). */
+const DIRECTING = {
+  caps: [
+    { title: { en: "Concept & Storyboard", ar: "الفكرة والستوري بورد" },
+      desc:  { en: "Turning a brief into a clear idea, a shot list and a storyboard before the camera rolls.", ar: "تحويل فكرة العميل إلى مفهوم واضح وقائمة لقطات وستوري بورد قبل بدء التصوير." } },
+    { title: { en: "Directing on Set", ar: "الإخراج في موقع التصوير" },
+      desc:  { en: "Guiding talent, product and crew so every take serves the message.", ar: "توجيه الأشخاص والمنتج وفريق العمل لتخدم كل لقطة رسالة الإعلان." } },
+    { title: { en: "Cinematic Filming", ar: "التصوير السينمائي" },
+      desc:  { en: "Camera movement, lens choice and lighting that give a brand the look of a film.", ar: "حركة كاميرا واختيار عدسات وإضاءة تمنح العلامة التجارية مظهرًا سينمائيًا." } },
+    { title: { en: "The Cinematic Finish", ar: "اللمسة السينمائية النهائية" },
+      desc:  { en: "Editing, colour grading in DaVinci Resolve, film grain and sound, delivered in vertical and widescreen for web and social.", ar: "مونتاج وتصحيح ألوان على DaVinci Resolve وحبيبات فيلم وصوت، بالمقاسين العمودي والعريض للويب ووسائل التواصل." } }
+  ],
+  formats: [
+    { en: "Product commercials", ar: "إعلانات المنتجات" },
+    { en: "Restaurant & food ads", ar: "إعلانات المطاعم والطعام" },
+    { en: "Brand films", ar: "أفلام العلامات التجارية" },
+    { en: "Beauty & fashion films", ar: "أفلام التجميل والأزياء" },
+    { en: "Social ads · 9:16", ar: "إعلانات السوشيال ميديا · 9:16" }
+  ],
+  work: [
+    { href: "#featured-film", title: { en: "The Art of Beauty", ar: "The Art of Beauty" },
+      note: { en: "Bridal beauty film · filming & edit · vertical 9:16", ar: "فيلم تجميل للعروس · تصوير ومونتاج · عمودي 9:16" } },
+    { href: "#work/charles-american-food", title: { en: "Charles American Food", ar: "Charles American Food" },
+      note: { en: "Restaurant brand campaign · commercial photo & video", ar: "حملة لعلامة مطعم · تصوير إعلاني صور وفيديو" } }
+  ]
+};
+
 const SKILLS = [
   { en: "Photography", ar: "التصوير الفوتوغرافي" },
   { en: "Visual Storytelling", ar: "السرد البصري" },
@@ -1424,7 +1509,7 @@ const POSTS = [
 const T = {
   en: {
     skip: "Skip to content", brand: "MARWAN EL‑MENSHAWY", navAria: "Primary", menu: "Menu",
-    nav: { home: "Home", about: "About", services: "Services", portfolio: "Portfolio", insights: "Insights", book: "Book", contact: "Contact" },
+    nav: { home: "Home", about: "About", services: "Services", portfolio: "Portfolio", directing: "Directing", insights: "Insights", book: "Book", contact: "Contact" },
     tagline: "Capturing Moments. Creating Stories.",
     docTitle: "Marwan El-Menshawy — Media Coverage | Photography | Visual Storytelling",
     heroLabel: "Photography / Media Coverage / Visual Storytelling",
@@ -1466,6 +1551,9 @@ const T = {
     notSet: "To be added",
     fName: "Name", fEmail: "Email", fPhone: "Phone", fCompany: "Company", fService: "Service required", fDetails: "Project details",
     optional: "(optional)", fDetailsPh: "Tell me about the event, date, location and what you'd like to capture…",
+    dirEyebrow: "Commercial & Cinematic", dirTitle: "Directing Commercials With a Cinematic Eye.",
+    dirLead: "I direct and film commercial advertising and cinematic films, from the first idea to the final colour grade, so every frame sells your story and feels like cinema.",
+    dirHud: "DIRECTOR'S CUT", dirFmtAria: "Formats", dirWorkL: "Selected commercial & film work", dirCta: "Plan Your Commercial", dirCta2: "Watch the Film",
     bkEyebrow: "Packages & Booking", bkTitle: "Book a Shoot.",
     bkLead: "Starting price ranges in Egyptian pounds. The final price depends on hours, location and what you need delivered.",
     bkFrom: "EGP", bkPerHour: "per hour", bkBook: "Request this", bkFormTitle: "Request a date",
@@ -1500,7 +1588,7 @@ const T = {
   },
   ar: {
     skip: "انتقل إلى المحتوى", brand: "مروان المنشاوي", navAria: "التنقل الرئيسي", menu: "القائمة",
-    nav: { home: "الرئيسية", about: "نبذة", services: "الخدمات", portfolio: "الأعمال", insights: "مقالات", book: "احجز", contact: "تواصل" },
+    nav: { home: "الرئيسية", about: "نبذة", services: "الخدمات", portfolio: "الأعمال", directing: "الإخراج", insights: "مقالات", book: "احجز", contact: "تواصل" },
     tagline: "ألتقط اللحظات. أصنع القصص.",
     docTitle: "مروان المنشاوي — تغطية إعلامية | تصوير | سرد بصري",
     heroLabel: "تصوير / تغطية إعلامية / سرد بصري",
@@ -1542,6 +1630,9 @@ const T = {
     notSet: "سيُضاف قريبًا",
     fName: "الاسم", fEmail: "البريد الإلكتروني", fPhone: "رقم الهاتف", fCompany: "الشركة", fService: "الخدمة المطلوبة", fDetails: "تفاصيل المشروع",
     optional: "(اختياري)", fDetailsPh: "أخبرني عن الفعالية، والتاريخ، والمكان، وما الذي تودّ توثيقه…",
+    dirEyebrow: "إعلانات وسينما", dirTitle: "إخراج الإعلانات التجارية بعين سينمائية.",
+    dirLead: "أُخرج وأصوّر الإعلانات التجارية والأفلام بأسلوب سينمائي، من الفكرة الأولى حتى تصحيح الألوان النهائي، لتروي كل لقطة قصتك وتبدو كأنها من فيلم.",
+    dirHud: "DIRECTOR'S CUT", dirFmtAria: "أنواع الأعمال", dirWorkL: "أعمال إعلانية وسينمائية مختارة", dirCta: "خطّط لإعلانك", dirCta2: "شاهد الفيلم",
     bkEyebrow: "الباقات والحجز", bkTitle: "احجز جلسة تصوير.",
     bkLead: "نطاقات أسعار مبدئية بالجنيه المصري. السعر النهائي يعتمد على عدد الساعات والمكان والمطلوب تسليمه.",
     bkFrom: "جنيه", bkPerHour: "بالساعة", bkBook: "اطلب هذه الباقة", bkFormTitle: "اطلب موعدًا",
@@ -1628,7 +1719,7 @@ function media(o = {}, label, alt, eager, sizes) {
     <span class="ph-label"><b>●</b>${esc(t("phWord"))}${lbl ? " · " + esc(lbl) : ""}</span></div>`;
 }
 
-const NAV_ALL = ["home", "about", "services", "portfolio", "insights", "book", "contact"];
+const NAV_ALL = ["home", "about", "services", "portfolio", "directing", "insights", "book", "contact"];
 const navKeys = () => NAV_ALL.filter(k => k !== "insights" || POSTS.some(p => p.status === "published") || PREVIEW);
 const catName = id => L(CATEGORIES.find(c => c.id === id) || {});
 
@@ -1762,6 +1853,11 @@ function renderExperience() {
       ${media(m, null, m.alt, false, "(max-width:620px) 44vw, 240px")}<span class="ff-cap">${esc(L(p.title))}</span></a>`).join("");
   $("#skills").innerHTML = SKILLS.map((s, i) => `<li class="rv" style="--i:${i % 2}"><small>${pad2(i + 1)}</small>${esc(L(s))}</li>`).join("");
 }
+function renderDirecting() {
+  $("#dirCaps").innerHTML = DIRECTING.caps.map((c, i) => `<li class="rv" style="--i:${i}"><small>${pad2(i + 1)}</small><h3>${esc(L(c.title))}</h3><p>${esc(L(c.desc))}</p></li>`).join("");
+  $("#dirFmt").innerHTML = DIRECTING.formats.map(f => `<li>${esc(L(f))}</li>`).join("");
+  $("#dirWork").innerHTML = DIRECTING.work.map(w => `<a href="${esc(w.href)}"><b dir="auto">${esc(L(w.title))}</b><small>${esc(L(w.note))}</small>${icon("arrow", "flip")}</a>`).join("");
+}
 function renderTestimonials() {
   const real = TESTIMONIALS.filter(x => !x.placeholder);
   const sec = $("#testimonials");
@@ -1843,7 +1939,7 @@ function applyLang(first) {
   $$("[data-split]").forEach(el => splitWords(el, t(el.dataset.split)));
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   renderNav(); renderSlots(); renderStrip(); renderServices(); renderFilm(); renderFilters(); renderGallery(false);
-  renderFacts(); renderExperience(); renderTestimonials(); renderPress(); renderPosts(); renderContact(); renderBooking();
+  renderFacts(); renderExperience(); renderDirecting(); renderTestimonials(); renderPress(); renderPosts(); renderContact(); renderBooking();
   $$(".err").forEach(e => (e.textContent = ""));
   $$("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
   observe(!first);
