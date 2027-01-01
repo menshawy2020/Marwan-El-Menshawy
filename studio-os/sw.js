@@ -1,5 +1,5 @@
 // Studio OS service worker: caches the app shell so it opens fast and installs as an app.
-const CACHE = 'studioos-v3';
+const CACHE = 'studioos-v4';
 const SHELL = ['./', './index.html', './portal.html', './css/style.css', './js/app.js', './js/portal.js', './js/data.js', './js/i18n.js', './js/config.js', './manifest.webmanifest', './icons/icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('studioos-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

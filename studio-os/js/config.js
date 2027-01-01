@@ -6,7 +6,7 @@ export const CONFIG = {
   STUDIO_NAME: 'Marwan El-Menshawy',
   STUDIO_SUB: 'Photography & Film',
   LOGIN_DOMAIN: 'studio-os.invalid',
-  // Marwan's price list (EGP), the middle of each range he picked on 2026-12-30.
+  // Marwan's price list (EGP), the middle of each range he picked on 2026-12-30 (commercial packages added 2027-01-01).
   // Picking a package on a lead fills its service and price; you can still change the price per job.
   RATES: [
     { id: 'event_half', service: 'event', price: 11500, en: 'Event photography, half day', ar: 'تصوير مناسبة، نصف يوم' },
@@ -16,6 +16,8 @@ export const CONFIG = {
     { id: 'corp_full', service: 'corporate', price: 20000, en: 'Corporate photos, full day', ar: 'تصوير شركات، يوم كامل' },
     { id: 'brand', service: 'brand', price: 20000, en: 'Brand shoot, per project', ar: 'تصوير براند، للمشروع' },
     { id: 'product', service: 'product', price: 20000, en: 'Product shoot, per project', ar: 'تصوير منتجات، للمشروع' },
+    { id: 'social_ad', service: 'brand', price: 22500, en: 'Social ad (9:16, up to 30 s)', ar: 'إعلان سوشيال ميديا (9:16، حتى 30 ثانية)' },
+    { id: 'commercial_film', service: 'brand', price: 45000, en: 'Commercial or brand film (30 to 90 s)', ar: 'إعلان تجاري أو فيلم للعلامة (30 إلى 90 ثانية)' },
     { id: 'editing', service: 'editing', price: 1000, unit: 'hour', en: 'Photo or video editing, per hour', ar: 'تعديل صور أو فيديو، بالساعة' },
   ],
   // Demo mode keeps sample data in this browser only. Add ?demo=1 to the address to try it.
