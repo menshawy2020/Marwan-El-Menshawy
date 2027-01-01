@@ -1967,7 +1967,7 @@ if (io) {
   const so = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { const id = e.target.id; const map = { experience: "portfolio", testimonials: "portfolio", press: "insights" }; setActive(map[id] || id); }
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["home", "about", "services", "portfolio", "experience", "testimonials", "press", "insights", "book", "contact"].forEach(id => so.observe(document.getElementById(id)));
+  ["home", "about", "services", "portfolio", "directing", "experience", "testimonials", "press", "insights", "book", "contact"].forEach(id => so.observe(document.getElementById(id)));
 }
 function toggleMenu(open) {
   document.body.classList.toggle("menu-open", open);
